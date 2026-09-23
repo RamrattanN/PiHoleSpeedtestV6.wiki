@@ -6,8 +6,8 @@ A Pi-hole v6 companion that collects official Ookla speed-test results, preserve
 
 - Companion dashboard and 15-minute systemd collection are running on the verified Raspberry Pi 3 baseline.
 - The approved dashboard includes manual testing, CSV export, line and bar modes, fixed-scale zoom and pan, chart mouseover details, and protected reset.
-- 98,627 valid legacy measurements were preserved.
-- The Linux interface-name fallback is implemented and awaiting live Raspberry Pi verification.
+- 98,627 valid legacy measurements were preserved, and the live database now contains 98,635 measurements.
+- The Linux interface-name fallback is deployed and verified. Manual measurement 98635 recorded eth0.
 - The optional Pi-hole sidebar adapter remains approval-gated.
 
 ## Documentation
