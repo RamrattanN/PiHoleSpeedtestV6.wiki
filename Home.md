@@ -3,6 +3,22 @@
 A Pi-hole v6 companion that collects official Ookla speed-test results,
 preserves legacy history, and provides a local Ramrattan Network Tools dashboard.
 
+## Screenshots
+
+Pi-hole shows DNS activity.  The companion adds a scheduled history of download speed, upload speed, latency, and jitter, with a dashboard in the Pi-hole sidebar.  It stores measurements separately and keeps settings and history when uninstalled.
+
+### Overview
+
+The Overview shows recent results and zoomable connection-history charts.  Scheduled tests appear at their collection slots; actual start and completion times remain available.
+
+![Pi-hole Speedtest Overview showing speed, latency, jitter, and connection history](https://raw.githubusercontent.com/RamrattanN/PiHoleSpeedtestV6/main/docs/images/speedtest-overview.png)
+
+### Setup
+
+Setup controls the collection interval and recent-results table, provides CSV export, and offers a confirmed history reset with a database backup.
+
+![Pi-hole Speedtest Setup showing collection, display, export, and reset controls](https://raw.githubusercontent.com/RamrattanN/PiHoleSpeedtestV6/main/docs/images/speedtest-setup.png)
+
 ## Current status
 
 - [v1.0.6](https://github.com/RamrattanN/PiHoleSpeedtestV6/releases/tag/v1.0.6)
