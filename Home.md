@@ -1,28 +1,46 @@
-# PiHoleSpeedtestV6
+# Pi-hole Speedtest v6
 
-A Pi-hole v6 companion that collects official Ookla speed-test results, preserves legacy history, and provides a local Ramrattan Network Tools dashboard.
+A Pi-hole v6 companion that collects official Ookla speed-test results,
+preserves legacy history, and provides a local Ramrattan Network Tools dashboard.
 
 ## Current status
 
-- Companion dashboard and 15-minute systemd collection are running on the verified Raspberry Pi 3 baseline.
-- The approved dashboard includes manual testing, CSV export, line and bar modes, fixed-scale zoom and pan, chart mouseover details, and protected reset.
-- 98,627 valid legacy measurements were preserved, and the live database now contains 98,635 measurements.
-- The Linux interface-name fallback is deployed and verified. Manual measurement 98635 recorded eth0.
-- The optional Pi-hole sidebar adapter remains approval-gated.
+- [v1.0.6](https://github.com/RamrattanN/PiHoleSpeedtestV6/releases/tag/v1.0.6)
+  is the published, owner-accepted production release on the Raspberry Pi 3.
+- The companion dashboard, 15-minute systemd timer, and reversible Pi-hole Web
+  v6.6 sidebar adapter passed live install, uninstall, reinstall, and reboot
+  acceptance.  Both Overview and Setup passed owner review in Chrome split view.
+- The ordinary stable curl installer verified the production bootstrap,
+  passed all seven install checks, and exited successfully on the Pi.
+- The September 26 acceptance evidence showed SQLite integrity `ok`,
+  98,828 measurements, and unchanged settings after reinstall.  Historical
+  release candidates remain published as evidence.
+
+## Install or update
+
+Run as a regular user with `sudo` rights on the Pi-hole host:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/RamrattanN/PiHoleSpeedtestV6/main/install.sh | bash
+```
+
+To remove the companion and sidebar while preserving settings and history:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/RamrattanN/PiHoleSpeedtestV6/main/install.sh | bash -s -- uninstall
+```
 
 ## Documentation
 
-- [Delivery Kanban](https://github.com/RamrattanN/PiHoleSpeedtestV6/blob/feat/v6-companion-foundation/docs/KANBAN.md)
-- [Roadmap](https://github.com/RamrattanN/PiHoleSpeedtestV6/blob/feat/v6-companion-foundation/docs/ROADMAP.md)
-- [Deployment](https://github.com/RamrattanN/PiHoleSpeedtestV6/blob/feat/v6-companion-foundation/DEPLOY.md)
-- [Architecture](https://github.com/RamrattanN/PiHoleSpeedtestV6/blob/feat/v6-companion-foundation/docs/ARCHITECTURE.md)
-- [QA and Acceptance](https://github.com/RamrattanN/PiHoleSpeedtestV6/blob/feat/v6-companion-foundation/docs/QA-AND-ACCEPTANCE.md)
-- [Verified Raspberry Pi Baseline](https://github.com/RamrattanN/PiHoleSpeedtestV6/blob/feat/v6-companion-foundation/docs/VERIFIED-PI-BASELINE.md)
-- [Pi-hole v6 Sidebar Adapter](https://github.com/RamrattanN/PiHoleSpeedtestV6/blob/feat/v6-companion-foundation/docs/PIHOLE-V6-ADAPTER.md)
+- [README](https://github.com/RamrattanN/PiHoleSpeedtestV6/blob/main/README.md)
+- [Delivery Kanban](https://github.com/RamrattanN/PiHoleSpeedtestV6/blob/main/docs/KANBAN.md)
+- [Roadmap](https://github.com/RamrattanN/PiHoleSpeedtestV6/blob/main/docs/ROADMAP.md)
+- [Checksum-verified curl workflow](https://github.com/RamrattanN/PiHoleSpeedtestV6/blob/main/docs/CURL-INSTALLATION.md)
+- [Deployment](https://github.com/RamrattanN/PiHoleSpeedtestV6/blob/main/DEPLOY.md)
+- [Architecture](https://github.com/RamrattanN/PiHoleSpeedtestV6/blob/main/docs/ARCHITECTURE.md)
+- [QA and Acceptance](https://github.com/RamrattanN/PiHoleSpeedtestV6/blob/main/docs/QA-AND-ACCEPTANCE.md)
+- [Verified Raspberry Pi Baseline](https://github.com/RamrattanN/PiHoleSpeedtestV6/blob/main/docs/VERIFIED-PI-BASELINE.md)
+- [Pi-hole v6 Sidebar Adapter](https://github.com/RamrattanN/PiHoleSpeedtestV6/blob/main/docs/PIHOLE-V6-ADAPTER.md)
 
-## Active work
-
-- [Issue #2 - Complete approval-gated Pi-hole sidebar integration](https://github.com/RamrattanN/PiHoleSpeedtestV6/issues/2)
-- [Issue #3 - Engineer supported curl install and uninstall workflow](https://github.com/RamrattanN/PiHoleSpeedtestV6/issues/3)
-
-The version-controlled repository documentation is authoritative.  This Wiki is its maintained navigation and project-status surface.
+The version-controlled repository documentation is authoritative.  This Wiki
+provides navigation and a current project-status summary.
