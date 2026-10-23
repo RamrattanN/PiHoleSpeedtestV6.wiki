@@ -31,6 +31,29 @@ Setup controls the collection interval and recent-results table, provides CSV ex
 - The September 26 acceptance evidence showed SQLite integrity `ok`,
   98,828 measurements, and unchanged settings after reinstall.  Historical
   release candidates remain published as evidence.
+- Prerelease
+  [v1.0.7-rc.1](https://github.com/RamrattanN/PiHoleSpeedtestV6/releases/tag/v1.0.7-rc.1)
+  adds sidebar-adapter recovery and Pi-hole Web v6.6.1 support (PRs #24, #25
+  and #26).  On October 23, 2026 its checksum-verified adapter-only repair
+  restored the Speedtest sidebar on Pi-hole Web v6.6.1 and passed browser
+  acceptance.  The existing 1.0.6 companion, data and schedule were kept, and
+  FTL, the dashboard and the timer stayed active.
+- **Stable v1.0.7 is not published yet**
+  ([issue #27](https://github.com/RamrattanN/PiHoleSpeedtestV6/issues/27)).
+  Stable v1.0.6 remains the latest release, and the commands below install it.
+
+## Sidebar repair (adapter-only)
+
+The sidebar adapter supports exactly Pi-hole Web v6.6 and v6.6.1 with the
+approved sidebar checksum.  If a Pi-hole update removes the Speedtest pages,
+repair only the adapter with the checksum-pinned `v1.0.7-rc.1` bootstrap's
+`install-adapter`.  Do not run the full installer: it would reinstall the
+companion.  The repair verifies everything before changing anything, keeps the
+companion and its history, rolls back on failure, and blocks further actions
+after an interruption until verified recovery runs.  The exact commands,
+expected state and recovery steps are in the
+[1.0.7 release notes](https://github.com/RamrattanN/PiHoleSpeedtestV6/blob/main/docs/RELEASE-NOTES-1.0.7.md)
+and [adapter recovery](https://github.com/RamrattanN/PiHoleSpeedtestV6/blob/main/docs/ADAPTER-RECOVERY.md).
 
 ## Install or update
 
@@ -57,6 +80,8 @@ curl -fsSL https://raw.githubusercontent.com/RamrattanN/PiHoleSpeedtestV6/main/i
 - [QA and Acceptance](https://github.com/RamrattanN/PiHoleSpeedtestV6/blob/main/docs/QA-AND-ACCEPTANCE.md)
 - [Verified Raspberry Pi Baseline](https://github.com/RamrattanN/PiHoleSpeedtestV6/blob/main/docs/VERIFIED-PI-BASELINE.md)
 - [Pi-hole v6 Sidebar Adapter](https://github.com/RamrattanN/PiHoleSpeedtestV6/blob/main/docs/PIHOLE-V6-ADAPTER.md)
+- [Adapter Recovery](https://github.com/RamrattanN/PiHoleSpeedtestV6/blob/main/docs/ADAPTER-RECOVERY.md)
+- [Version 1.0.7 Release Notes](https://github.com/RamrattanN/PiHoleSpeedtestV6/blob/main/docs/RELEASE-NOTES-1.0.7.md)
 
 The version-controlled repository documentation is authoritative.  This Wiki
 provides navigation and a current project-status summary.
