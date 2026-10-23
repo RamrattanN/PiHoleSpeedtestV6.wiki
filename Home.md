@@ -21,34 +21,32 @@ Setup controls the collection interval and recent-results table, provides CSV ex
 
 ## Current status
 
+- [v1.0.7](https://github.com/RamrattanN/PiHoleSpeedtestV6/releases/tag/v1.0.7)
+  is the current stable release, and the install command below selects it.
+  It adds sidebar-adapter recovery and Pi-hole Web v6.6.1 support (PRs #24,
+  #25 and #26).  It was published on October 23, 2026 from the same release
+  commit as accepted prerelease
+  [v1.0.7-rc.1](https://github.com/RamrattanN/PiHoleSpeedtestV6/releases/tag/v1.0.7-rc.1),
+  with byte-identical assets (bootstrap SHA-256 `6ece7587…`).
+- On October 23, 2026 the rc.1 checksum-verified adapter-only repair restored
+  the Speedtest sidebar on Pi-hole Web v6.6.1 and passed browser acceptance.
+  The existing 1.0.6 companion, data and schedule were kept, and FTL, the
+  dashboard and the timer stayed active.
 - [v1.0.6](https://github.com/RamrattanN/PiHoleSpeedtestV6/releases/tag/v1.0.6)
-  is the published, owner-accepted production release on the Raspberry Pi 3.
-- The companion dashboard, 15-minute systemd timer, and reversible Pi-hole Web
-  v6.6 sidebar adapter passed live install, uninstall, reinstall, and reboot
-  acceptance.  Both Overview and Setup passed owner review in Chrome split view.
-- The ordinary stable curl installer verified the production bootstrap,
-  passed all seven install checks, and exited successfully on the Pi.
-- The September 26 acceptance evidence showed SQLite integrity `ok`,
-  98,828 measurements, and unchanged settings after reinstall.  Historical
-  release candidates remain published as evidence.
-- Prerelease
-  [v1.0.7-rc.1](https://github.com/RamrattanN/PiHoleSpeedtestV6/releases/tag/v1.0.7-rc.1)
-  adds sidebar-adapter recovery and Pi-hole Web v6.6.1 support (PRs #24, #25
-  and #26).  On October 23, 2026 its checksum-verified adapter-only repair
-  restored the Speedtest sidebar on Pi-hole Web v6.6.1 and passed browser
-  acceptance.  The existing 1.0.6 companion, data and schedule were kept, and
-  FTL, the dashboard and the timer stayed active.
-- **Stable v1.0.7 is not published yet**
-  ([issue #27](https://github.com/RamrattanN/PiHoleSpeedtestV6/issues/27)).
-  Stable v1.0.6 remains the latest release, and the commands below install it.
+  is the preceding stable release.  Its companion dashboard, 15-minute systemd
+  timer and reversible sidebar adapter passed live install, uninstall,
+  reinstall and reboot acceptance, and both Overview and Setup passed owner
+  review in Chrome split view.  The September 26 evidence showed SQLite
+  integrity `ok`, 98,828 measurements and unchanged settings after reinstall.
+  Historical release candidates remain published as evidence.
 
 ## Sidebar repair (adapter-only)
 
 The sidebar adapter supports exactly Pi-hole Web v6.6 and v6.6.1 with the
 approved sidebar checksum.  If a Pi-hole update removes the Speedtest pages,
-repair only the adapter with the checksum-pinned `v1.0.7-rc.1` bootstrap's
-`install-adapter`.  Do not run the full installer: it would reinstall the
-companion.  The repair verifies everything before changing anything, keeps the
+repair only the adapter with the checksum-pinned `v1.0.7` bootstrap's
+`install-adapter`.  The install command below upgrades the companion instead;
+it preserves data but is not needed for a sidebar-only repair.  The repair verifies everything before changing anything, keeps the
 companion and its history, rolls back on failure, and blocks further actions
 after an interruption until verified recovery runs.  The exact commands,
 expected state and recovery steps are in the
@@ -57,7 +55,8 @@ and [adapter recovery](https://github.com/RamrattanN/PiHoleSpeedtestV6/blob/main
 
 ## Install or update
 
-Run as a regular user with `sudo` rights on the Pi-hole host:
+Run as a regular user with `sudo` rights on the Pi-hole host.  This installs
+or upgrades to the latest stable release, currently v1.0.7:
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/RamrattanN/PiHoleSpeedtestV6/main/install.sh | bash
